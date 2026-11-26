@@ -59,6 +59,6 @@ class SAPS(APS):
         else:
             U = torch.zeros(indices.shape[0], device=probs.device)
         idx = torch.where(indices == label.view(-1, 1))
-        scores_first_rank = U * cumsum[idx]
+        scores_first_rank = (1 - U) * cumsum[idx]
         scores_usual = self.__weight * (idx[1] - U) + ordered[:, 0]
         return torch.where(idx[1] == 0, scores_first_rank, scores_usual)
